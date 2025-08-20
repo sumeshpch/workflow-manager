@@ -1,0 +1,95 @@
+<div class="topbar-container">
+  <div class="flex flex-row">
+    <div class="brand">
+      <app-svg-icon name="menu" [width]="24" [height]="24"></app-svg-icon>
+      <a routerLink="/">
+        <!-- <app-svg-icon class="hidden xl:block" name="enqufy" [width]="134" [height]="24"></app-svg-icon> -->
+        <app-svg-icon class="block xl:hidden" name="jiraIcon" [width]="24" [height]="24"></app-svg-icon>
+      </a>
+    </div>
+
+    <div class="menu">
+      <div class="menu-item" *ngFor="let item of displayTopbarMenuItems" [ngClass]="{'active': item.selected}">
+        <button nz-dropdown nzTrigger="click" (click)="gotoLink(item.path, item.params)">
+          {{item.name}}
+          <!-- <app-svg-icon name="arrowDown" [width]="24" [height]="24"></app-svg-icon> -->
+        </button>
+      </div>
+
+      <!-- <button *ngIf="displayTopbarMenuItems.length < 7" class="h-8 w-8 bg-primary rounded text-white font-bold ml-2">+</button> -->
+    </div>
+
+  </div>
+  <div class="flex items-center gap-2">
+    <div class="search-container">
+      <nz-input-group [nzPrefix]="prefixIconSearch" class="hidden md:inline-flex">
+        <input type="text" nz-input placeholder="Search"/>
+      </nz-input-group>
+    </div>
+
+    <ng-container *ngIf="currentUser$ | async as user; else signInButton">
+      <button class="circle-icon-button text-textHeader"
+              nz-tooltip nzTooltipTitle="Notifications"
+              nzTooltipPlacement="bottom">
+        <app-svg-icon name="bell" [width]="24" [height]="24"></app-svg-icon>
+      </button>
+
+      <button class="circle-icon-button text-textHeader"
+              nz-tooltip nzTooltipTitle="Help"
+              nzTooltipPlacement="bottom">
+        <app-svg-icon name="questionMark" [width]="24" [height]="24"></app-svg-icon>
+      </button>
+
+      <button class="circle-icon-button text-textHeader"
+              nz-tooltip nzTooltipTitle="Settings"
+              nzTooltipPlacement="bottom">
+        <app-svg-icon name="config" [width]="24" [height]="24"></app-svg-icon>
+      </button>
+
+      <button nz-dropdown 
+              [nzDropdownMenu]="userMenu" 
+              nzTrigger="click"
+              class="user-dropdown-button">
+        <app-avatar [user]="user"
+                    [size]="48">
+        </app-avatar>
+      </button>
+      <nz-dropdown-menu #userMenu="nzDropdownMenu">
+        <div class="user-dropdown-menu">
+          <div class="user-info">
+            <app-avatar [user]="user" [size]="48"></app-avatar>
+            <div class="user-details">
+              <div class="user-name">{{user.name}}</div>
+              <div class="user-email">{{user.email}}</div>
+            </div>
+          </div>
+          <div class="menu-items">
+            <a class="menu-item" (click)="gotoLink('/profile', {})">
+              <app-svg-icon name="user" [width]="20" [height]="20"></app-svg-icon>
+              <span>Profile</span>
+            </a>
+            <a class="menu-item" (click)="gotoLink('/settings', {})">
+              <app-svg-icon name="config" [width]="20" [height]="20"></app-svg-icon>
+              <span>Settings</span>
+            </a>
+            <a class="menu-item" (click)="gotoLink('/authentication/logout', {})">
+              <app-svg-icon name="signOut" [width]="20" [height]="20"></app-svg-icon>
+              <span>Sign Out</span>
+            </a>
+          </div>
+        </div>
+      </nz-dropdown-menu>
+    </ng-container>
+
+    <ng-template #signInButton>
+      <button class="sign-in-button" (click)="gotoLink('/authentication/login', {})">
+        <span>SignIn / Register</span>
+      </button>
+    </ng-template>
+  </div>
+
+</div>
+
+<ng-template #prefixIconSearch>
+  <i nz-icon nzType="search"></i>
+</ng-template>

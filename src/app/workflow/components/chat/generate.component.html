@@ -1,0 +1,49 @@
+<div class="chat-container">
+  <div #messagesContainer class="messages-container" *ngIf="selectedTopic">
+    <div *ngFor="let message of messages; trackBy: trackByFn" class="message" [ngClass]="{'user': message.role === 'user', 'assistant': message.role === 'assistant'}">
+      <div class="message-content" [innerHTML]="getStyledContent(message.content)"></div>
+    </div>
+  </div>
+
+  <div *ngIf="isLoading || !topicsLoaded" class="loading-container">
+    <nz-spin nzSize="large"></nz-spin>
+  </div>
+
+  <div *ngIf="!selectedTopic" class="topics-container">
+    <h2 class="topic-heading">Select a Topic<br/>Or<br/>Write your detailed requirements in the field below</h2>
+    <div class="topics-grid">
+      <div *ngFor="let topic of topics | async" class="topic-card" (click)="onTopicSelect(topic)">
+        <h3>{{ topic.title }}</h3>
+        <p>{{ topic.description }}</p>
+      </div>
+    </div>
+  </div>
+
+  <div *ngIf="selectedTopic" class="selected-topic">
+    <div class="topic-info">
+      <h3>Selected Topic: {{ selectedTopic.title }}</h3>
+      <p>{{ selectedTopic.description }}</p>
+    </div>
+    
+    <div *ngIf="!isLoading && hasResponse" class="regenerate-container">
+      <button class="regenerate-btn" (click)="regenerateWorkflow()">
+        Regenerate Workflow
+      </button>
+      <button class="save-btn" (click)="saveWorkflow()">
+        Save Workflow
+      </button>
+    </div>
+    <button [disabled]="isLoading" class="change-topic-btn" (click)="changeTopic()">Change Topic</button>
+  </div>
+  <br *ngIf="!isLoading && hasResponse" />
+  <form *ngIf="!isLoading && !hasResponse" [formGroup]="chatForm" (ngSubmit)="sendMessage()" class="message-form">
+    <input 
+      type="text" 
+      formControlName="message" 
+      placeholder="Type your message..."
+    >
+    <button type="submit" [disabled]="chatForm.invalid || isLoading">
+      Generate Workflow
+    </button>
+  </form>
+</div> 

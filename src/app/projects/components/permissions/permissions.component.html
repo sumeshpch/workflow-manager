@@ -1,0 +1,22 @@
+<div class="permissions-container">
+  <div class="permissions-header">
+    <h2>User Permissions</h2>
+  </div>
+  <div class="permissions-list">
+    <div class="permission-item" *ngFor="let user of avatars$ | async">
+      <div class="user-info">
+        <app-avatar [user]="user" [size]="32"></app-avatar>
+        <span class="user-name">{{ user.name }}</span>
+      </div>
+      <div class="permission-checkboxes">
+        <label nz-checkbox [(ngModel)]="user.permissions.add" [name]="'add_' + user.id" (ngModelChange)="applyPermission('add', user.permissions.id, $event)" [disabled]="user.permissions.isAdmin">Add</label>
+        <label nz-checkbox [(ngModel)]="user.permissions.assign" [name]="'assign_' + user.id" (ngModelChange)="applyPermission('assign', user.permissions.id, $event)" [disabled]="user.permissions.isAdmin">Assign</label>
+        <label nz-checkbox [(ngModel)]="user.permissions.edit" [name]="'edit_' + user.id" (ngModelChange)="applyPermission('edit', user.permissions.id, $event)" [disabled]="user.permissions.isAdmin">Edit</label>
+        <label nz-checkbox [(ngModel)]="user.permissions.remove" [name]="'remove_' + user.id" (ngModelChange)="applyPermission('remove', user.permissions.id, $event)" [disabled]="user.permissions.isAdmin">Remove</label>
+      </div>
+      <div class="permission-checkboxes">
+        <label nz-checkbox [(ngModel)]="user.permissions.isAdmin" [name]="'isAdmin_' + user.id" (ngModelChange)="applyAdminPermission(user.permissions.id, $event)">Admin</label>
+      </div>
+    </div>
+  </div>
+</div>

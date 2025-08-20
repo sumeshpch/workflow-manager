@@ -1,0 +1,1 @@
+export const CardDoneStatus = '048d7072-5f3e-11ec-bf63-0242ac130002';

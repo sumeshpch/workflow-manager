@@ -1,0 +1,27 @@
+<button nz-popover nzPopoverTrigger="click"
+        [ngClass]="{'focused': contextMenuVisible}"
+        nzPopoverOverlayClassName="assignee-filter-context-menu"
+        nzPopoverPlacement="bottom"
+        [(nzPopoverVisible)]="contextMenuVisible"
+        [nzPopoverContent]="contextAssigneeMenuTemplate"
+        class="trigger-button">
+  Assignee
+  <nz-badge nzStandalone
+            [nzStyle]="{backgroundColor: '#0052CC'}"
+            [nzCount]="selectedAssignees.length"
+            [nzShowZero]="false">
+  </nz-badge>
+  <app-svg-icon name="arrowDown"></app-svg-icon>
+</button>
+
+<ng-template #contextAssigneeMenuTemplate>
+  <div class="flex flex-col justify-start items-start w-36">
+    <div *ngFor="let user of users"
+         class="filter-option"
+         [class.selected]="selectedAssignees.includes(user.id)"
+         (click)="onChangeAssignee(user.id)">
+      <app-avatar [user]="user" [size]="24"></app-avatar>
+      <span class="ml-2">{{user.name}}</span>
+    </div>
+  </div>
+</ng-template>

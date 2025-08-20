@@ -1,0 +1,41 @@
+import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { UntypedFormControl, UntypedFormGroup } from '@angular/forms';
+
+import { User } from '@app/core/interfaces';
+
+@Component({
+    selector: 'app-add-comment-form',
+    templateUrl: './add-comment-form.component.html',
+    styleUrls: ['./add-comment-form.component.scss'],
+    standalone: false
+})
+export class AddCommentFormComponent implements OnInit {
+  @Input() user!: User | null;
+
+  @Output() addComment = new EventEmitter();
+
+  editMode = false;
+
+  commentForm: UntypedFormGroup;
+
+  constructor() {
+    this.commentForm = new UntypedFormGroup({
+      comment: new UntypedFormControl(''),
+    });
+  }
+
+  ngOnInit(): void {
+  }
+
+  onAddComment(): void {
+    this.editMode = false;
+
+    this.addComment.emit({
+      content: this.commentForm.value.comment,
+      uid: this.user?.id
+    });
+
+    this.commentForm.reset();
+  }
+
+}

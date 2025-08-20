@@ -1,0 +1,65 @@
+<div class="board-heading">
+  <nz-breadcrumb>
+    <nz-breadcrumb-item>Projects</nz-breadcrumb-item>
+    <nz-breadcrumb-item>
+      <a class="text-textGray">Enqufy Board</a>
+    </nz-breadcrumb-item>
+  </nz-breadcrumb>
+
+  <div class="board-title">
+    <button nz-popover 
+            nzPopoverTrigger="click"
+            [ngClass]="{'focused': projectDropdownVisible}"
+            nzPopoverOverlayClassName="project-dropdown-menu"
+            nzPopoverPlacement="bottomLeft"
+            [(nzPopoverVisible)]="projectDropdownVisible"
+            [nzPopoverContent]="projectDropdownTemplate"
+            class="project-title-button">
+      <span class="title-text">{{ title }}</span>
+      <app-svg-icon name="arrowDown" [width]="16" [height]="16"></app-svg-icon>
+    </button>
+
+    <div class="flex flex-row items-baseline">
+      <button class="square-button">
+        <app-svg-icon name="thunder" [width]="32" [height]="24" fill="#fff"></app-svg-icon>
+      </button>
+      <button class="square-button mx-px">
+        <app-svg-icon name="star" [width]="32" [height]="24"></app-svg-icon>
+      </button>
+      <button class="square-button"
+              nz-popover nzPopoverTrigger="click"
+              [ngClass]="{'focused': contextMenuVisible}"
+              nzPopoverOverlayClassName="board-context-menu"
+              nzPopoverPlacement="bottomRight"
+              [(nzPopoverVisible)]="contextMenuVisible"
+              [nzPopoverContent]="contextMenuTemplate">
+        <app-svg-icon name="threedot" [width]="32" [height]="24"></app-svg-icon>
+      </button>
+    </div>
+  </div>
+</div>
+
+<ng-template #projectDropdownTemplate>
+  <div class="flex flex-col justify-start items-start w-64">
+    <div *ngFor="let project of projects$ | async"
+         class="project-option"
+         [class.selected]="project.id === projectId"
+         (click)="onProjectSelect(project)">
+      <span class="project-name">{{ project.title }}</span>
+      <span class="project-status" [ngClass]="'status-' + project.status">
+        {{ project.status }}
+      </span>
+    </div>
+  </div>
+</ng-template>
+
+<ng-template #contextMenuTemplate>
+  <div class="flex flex-col justify-start items-start w-36">
+    <button (click)="onContextMenuClick()" class="w-full text-left px-3 py-1 hover:bg-backgroundDark">
+      Manage workflow
+    </button>
+    <button (click)="onContextMenuClick()" class="w-full text-left px-3 py-1 hover:bg-backgroundDark">
+      Configure board
+    </button>
+  </div>
+</ng-template>

@@ -1,0 +1,133 @@
+.topbar-container {
+  @apply h-topbar shadow-md flex flex-row px-4 justify-between;
+
+  .brand {
+    @apply flex flex-row items-center gap-1.5 mr-4;
+  }
+
+  .menu {
+    @apply flex flex-row items-center;
+
+    .menu-item {
+      @apply flex flex-row items-center h-full border-b-2 border-transparent;
+
+      &.active {
+        @apply border-primary;
+
+        button {
+          @apply text-primary;
+        }
+      }
+
+      button {
+        @apply flex flex-row items-center text-textHeader font-medium rounded py-1 pl-2 pr-0.5;
+
+        &:hover {
+          @apply text-primary bg-blue-150;
+        }
+      }
+
+      // Small trick to make items stick together :)
+      app-svg-icon {
+        margin-left: -4px;
+      }
+    }
+  }
+}
+
+.user-dropdown-button {
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.user-dropdown-menu {
+  min-width: 240px;
+  padding: 8px 0;
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+
+  .user-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px;
+    border-bottom: 1px solid #e5e7eb;
+
+    .user-details {
+      .user-name {
+        font-weight: 600;
+        color: #1a1a1a;
+        font-size: 14px;
+      }
+
+      .user-email {
+        color: #6b7280;
+        font-size: 12px;
+      }
+    }
+  }
+
+  .menu-items {
+    padding: 4px 0;
+
+    .menu-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 16px;
+      color: #1a1a1a;
+      cursor: pointer;
+      transition: background-color 0.2s;
+
+      &:hover {
+        background-color: #f3f4f6;
+      }
+
+      span {
+        font-size: 14px;
+      }
+
+      app-svg-icon {
+        color: #6b7280;
+      }
+    }
+  }
+}
+
+.search-container {
+  min-width: 300px;
+}
+
+.sign-in-button {
+  display: flex;
+  align-items: center;
+  text-align: center;
+  // gap: 8px;
+  padding: 8px 16px;
+  background-color: #007AFF;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s;
+  min-width: 150px;
+
+  &:hover {
+    background-color: #0056b3;
+  }
+
+  app-svg-icon {
+    color: white;
+  }
+
+  span {
+    font-size: 14px;
+  }
+}

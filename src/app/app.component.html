@@ -1,0 +1,16 @@
+<ng-template #indicatorTemplate>
+  <div class="lds-ellipsis">
+    <div></div>
+    <div></div>
+    <div></div>
+    <div></div>
+  </div>
+</ng-template>
+
+<nz-spin 
+  nzSize="large" 
+  [nzIndicator]="indicatorTemplate" 
+  [nzSpinning]="(loading$ | async) ?? false"
+>
+  <router-outlet></router-outlet>
+</nz-spin>

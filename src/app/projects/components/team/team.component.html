@@ -1,0 +1,44 @@
+<div class="timeline timeline-main-container" *ngIf="teamView == 'teams' || teamView == 'essential-requirements'">
+    <div class="timeline-item xyz" *ngFor="let card of cards$ | async">
+        <app-card [card]="card"></app-card>
+        <div class="card-actions" *ngIf="!workflowFromLocalStorage && privilege">
+            <button class="action-btn add-btn" (click)="onAddNewCard(card.stepNumber)">
+                +
+            </button>
+            <button class="action-btn delete-btn" (click)="onDeleteCard(card)">
+                ×
+            </button>
+        </div>
+    </div>
+</div>
+
+<div *ngIf="teamView == 'overview'">
+    <div class="progress-container">
+        <div class="team-name-container">
+            <h2>{{ teamName }}</h2>
+            <span *ngIf="!workflowFromLocalStorage && privilege" nz-icon nzType="edit" nzTheme="outline" class="edit-icon" (click)="onEditTeamNameClick($event)"></span>
+        </div>
+        <div class="progress-text-main">Progress</div>
+        <progress id="progress" [value]="progress" max="100"></progress>
+        <div class="progress-text">
+            <span class="progress-text-main">
+                {{ progress }}%
+            </span>
+            <span class="progress-text-sub">
+                {{ completedCards }}/{{ totalCards }}
+            </span>
+        </div>
+    </div>
+
+    <div class="avatars">
+        <div class="avatar" *ngFor="let avatar of avatars.slice(0, 4)">
+            <app-avatar [user]="avatar"></app-avatar>
+        </div>
+        <div class="avatar plus-avatar" *ngIf="avatars.length > 4">
+            <div class="plus-sign">&nbsp;&nbsp;+{{ avatars.length - 4 }}</div>
+        </div>
+        <div class="avatar" *ngIf="avatars.length === 0">
+            <app-avatar></app-avatar>
+        </div>
+    </div>
+</div>

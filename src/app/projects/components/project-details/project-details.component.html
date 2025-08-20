@@ -1,0 +1,180 @@
+<div class="project-details-container">
+  <div class="container">
+    <button nz-popover 
+            nzPopoverTrigger="click"
+            [ngClass]="{'focused': projectDropdownVisible}"
+            nzPopoverOverlayClassName="project-dropdown-menu"
+            nzPopoverPlacement="bottomLeft"
+            [(nzPopoverVisible)]="projectDropdownVisible"
+            [nzPopoverContent]="projectDropdownTemplate"
+            class="project-title-button">
+      <div class="title-container">
+        <div class="project-title">
+          <h1>{{ title$ | async }}</h1>
+        </div>
+      </div>
+      <app-svg-icon name="arrowDown" [width]="16" [height]="16"></app-svg-icon>
+      <span *ngIf="!workflowFromLocalStorage && project?.userPrivilege?.isAdmin" nz-icon nzType="edit" nzTheme="outline" class="edit-icon" (click)="onEditTitleClick($event)"></span>
+    </button>
+  </div>
+  
+  <div class="project-details-layout">
+    <div class="vertical-menu">
+      <!-- <div class="menu-header">
+        <h3>Project Menu</h3>
+      </div> -->
+      <div class="menu-items">
+        <a class="menu-item" 
+           [ngClass]="{'active': view === 'overview'}"
+           (click)="switchView('overview')">
+          <app-svg-icon name="menu" [width]="20" [height]="20"></app-svg-icon>
+          <span>Overview</span>
+        </a>
+        <a class="menu-item"
+           [ngClass]="{'active': view === 'essential-requirements'}"
+           (click)="switchView('essential-requirements')">
+          <app-svg-icon name="star" [width]="20" [height]="20"></app-svg-icon>
+          <span>Essential Requirements</span>
+        </a>
+        <a class="menu-item"
+           [ngClass]="{'active': view === 'teams'}"
+           (click)="openTab(firstTeamId, 'teams')">
+          <app-svg-icon name="hierarchy" [width]="20" [height]="20"></app-svg-icon>
+          <span>Teams</span>
+        </a>
+        <div *ngIf="!workflowFromLocalStorage && project?.userPrivilege?.isAdmin">
+          <a class="menu-item"
+            [ngClass]="{'active': view === 'permissions'}"
+            (click)="switchView('permissions')">
+            <app-svg-icon name="lock" [width]="20" [height]="20"></app-svg-icon>
+            <span>Permissions</span>
+          </a>
+          <button (click)="deleteWorkflow()">
+            <app-svg-icon name="trash"></app-svg-icon>
+            <span>Delete Workflow</span>
+          </button>
+        </div>
+        <div *ngIf="workflowFromLocalStorage">
+          <button (click)="saveWorkflow()">
+            <app-svg-icon name="save"></app-svg-icon>
+            <span>Save Workflow</span>
+          </button>
+          <button (click)="regenerateWorkflow()">
+            <app-svg-icon name="save"></app-svg-icon>
+            <span>Regenerate Workflow</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="project-details-content">
+      <div *ngIf="view == 'overview'">
+        <h2 class="sub-title">Essential Requirements</h2>
+        <div class="task-block">
+          <div (click)="openTab('1000', 'essential-requirements')">
+            <app-team 
+              [teamId]="1000" 
+              [teamView]="view" 
+              [teamName]="'Essential Requirements'"
+              [workflowId]="workflowId"
+              [projectId]="projectId"
+              [workflowFromLocalStorage]="workflowFromLocalStorage"
+              [privilege]="project?.userPrivilege?.isAdmin"
+              (teamNameUpdated)="onTeamNameUpdated($event)">
+            </app-team>
+          </div>
+        </div>
+        <div class="task-block overall-progress">
+          <div>
+            <h2>Overall Progress</h2>
+            <span>
+              <h5><sub>Total Tasks</sub> {{ totalCards }}<br/><sub>Done</sub> {{ completedCards }}</h5>
+            </span>
+          </div>
+          <div role="progressbar" aria-valuemin="0" aria-valuemax="100" style="--value: {{ progress }}"></div>
+        </div>
+        <h2 class="sub-title">Workflow Status</h2>
+        <div class="task-block" *ngFor="let team of projectTeams | keyvalue">
+          <div (click)="openTab(team.value.id, 'teams')">
+            <app-team 
+              [teamId]="team.value.id" 
+              [teamView]="view" 
+              [teamName]="team.value.teamName.value" 
+              [workflowId]="workflowId"
+              [projectId]="projectId"
+              [workflowFromLocalStorage]="workflowFromLocalStorage"
+              [privilege]="project?.userPrivilege?.isAdmin"
+              (teamNameUpdated)="onTeamNameUpdated($event)">
+            </app-team>
+          </div>
+        </div>
+      </div>
+      <div *ngIf="view == 'teams'">
+        <div class="tabs">
+          <div class="tabs-header">
+            <div *ngFor="let task of projectTeams | keyvalue">
+              <div class="tab" (click)="openTab(task.value.id, 'teams')" [class.active]="task.value.id == openTabId">
+                {{ task.value.teamName.value }}
+              </div>
+            </div>
+          </div>
+          <div id="{{ team.value.id }}" class="tab-content" *ngFor="let team of projectTeams | keyvalue">
+            <div class="tabs-content" *ngIf="team.value.id == openTabId">
+              <app-team 
+                [teamId]="team.value.id" 
+                [teamView]="view" 
+                [teamName]="team.value.teamName.value"
+                [workflowId]="workflowId"
+                [projectId]="projectId"
+                [workflowFromLocalStorage]="workflowFromLocalStorage"
+                [privilege]="project?.userPrivilege?.isAdmin"
+                (teamNameUpdated)="onTeamNameUpdated($event)">
+              </app-team>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div *ngIf="view == 'essential-requirements'">
+        <div class="tabs">
+          <div id="essential-requirements" class="tab-content">
+            <div class="tabs-content">
+              <app-team 
+                [teamId]="1000" 
+                [teamView]="view" 
+                [teamName]="'Essential Requirements'"
+                [workflowId]="workflowId"
+                [projectId]="projectId"
+                [workflowFromLocalStorage]="workflowFromLocalStorage"
+                [privilege]="project?.userPrivilege?.isAdmin"
+                (teamNameUpdated)="onTeamNameUpdated($event)">
+              </app-team>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div *ngIf="view == 'permissions'">
+        <div class="tabs">
+          <div id="permissions" class="tab-content">
+            <div class="tabs-content">
+              <app-permissions [projectId]="projectId" [workflowId]="workflowId"></app-permissions>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<ng-template #projectDropdownTemplate>
+  <div class="flex flex-col justify-start items-start w-64">
+    <div *ngFor="let project of projects"
+         class="project-option"
+         [class.selected]="project.id === projectId"
+         (click)="onProjectSelect(project)">
+      <span class="project-name">{{ project.title }}</span>
+      <span class="project-status" [ngClass]="'status-' + project.status">
+        {{ project.status }}
+      </span>
+    </div>
+  </div>
+</ng-template>

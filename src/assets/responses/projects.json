@@ -1,0 +1,67 @@
+[
+  {
+    "id": "dfn1ouf8mdhzaoqppymfbiaz2ji7th43",
+    "title": "Responsive layout",
+    "priority": "High",
+    "labels": [
+      "Important"
+    ],
+    "assigneeId": "86ab4f72-7553-11ec-90d6-0242ac120003",
+    "reporterId": "86ab4f72-7553-11ec-90d6-0242ac120003",
+    "description": "Currently, we didn't apply the Responsive Web Design to the application. So it's just beautiful on desktop screen.",
+    "environment": "",
+    "startDate": null,
+    "dueDate": null,
+    "createdAt": "2022-01-04T17:00:00.000Z",
+    "updatedAt": "2022-01-04T17:00:00.000Z"
+  },
+  {
+    "id": "y0epk4pzz4bbmt8gyrgwoetarlgpdueu",
+    "title": "Update README.MD",
+    "priority": "Highest",
+    "assigneeId": "80a57ce2-7553-11ec-90d6-0242ac120003",
+    "labels": [
+      "Ugent"
+    ],
+    "reporterId": "80a57ce2-7553-11ec-90d6-0242ac120003",
+    "description": "The README needs to be updated. This should contain the following: The technology used. How can we set up the dev environment? The architecture of the app. Which features have been cloned/implemented? Improvements.",
+    "environment": "",
+    "startDate": null,
+    "dueDate": null,
+    "createdAt": "2022-01-04T19:30:00.000Z",
+    "updatedAt": "2022-01-04T19:30:00.000Z"
+  },
+  {
+    "id": "r70tgtv3ldep42er0wnf16fv7o1syzlp",
+    "title": "Receive feedbacks and contributions",
+    "priority": "Medium",
+    "labels": [
+      "Important",
+      "Disscusion",
+      "Later"
+    ],
+    "assigneeId": "86ab4f72-7553-11ec-90d6-0242ac120003",
+    "reporterId": "86ab4f72-7553-11ec-90d6-0242ac120003",
+    "description": "I create this project just for practicing and improving my coding skills. Of course, this project has many things that need to be improved/refactored.",
+    "environment": "",
+    "startDate": null,
+    "dueDate": null,
+    "createdAt": "2022-01-11T13:34:00.000Z",
+    "updatedAt": "2022-01-11T13:34:00.000Z"
+  },
+  {
+    "id": "9a9gnzri38rvtzpyzxjot3089yufnzga",
+    "title": "Create static data",
+    "priority": "Medium",
+    "labels": [
+    ],
+    "assigneeId": "4588f4a4-7553-11ec-90d6-0242ac120003",
+    "reporterId": "4588f4a4-7553-11ec-90d6-0242ac120003",
+    "description": "Create JSON files that contain all static data of the application.",
+    "environment": "",
+    "startDate": null,
+    "dueDate": null,
+    "createdAt": "2022-01-11T18:12:00.000Z",
+    "updatedAt": "2022-01-11T18:12:00.000Z"
+  }
+]

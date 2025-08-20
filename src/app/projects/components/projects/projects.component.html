@@ -1,0 +1,39 @@
+<div class="container" id="projects-container">
+	<div class="projects-table">
+		<table class="projects-table">
+			<thead>
+				<tr>
+					<th class="title-column">Title</th>
+					<th class="status-column">Status</th>
+					<th class="assignee-column">Assignee</th>
+					<th class="reporter-column">Reporter</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr *ngFor="let project of projects$ | async" (click)="onProjectClick(project.id, project.workflow_id)">
+					<td class="title-column">{{ project.title }}</td>
+					<td class="status-column">
+						<span class="status-badge" [ngClass]="'status-' + project.status">
+							{{ project.status }}
+						</span>
+					</td>
+					<td class="assignee-column">
+						<div class="user-info">
+							<img *ngFor="let assignee of project.assigneeId | slice:0:5" [src]="(getUserById(assignee) | async)?.avatar" [alt]="(getUserById(assignee) | async)?.name" class="avatar">
+							<span *ngIf="project.assigneeId.length > 5"><b>+{{ project.assigneeId.length - 5 }}</b></span>
+						</div>
+					</td>
+					<td class="reporter-column">
+						<div class="user-info">
+							<img [src]="(getUserById(project.reporterId) | async)?.avatar" alt="Reporter" class="avatar">
+							<span>{{ (getUserById(project.reporterId) | async)?.name }}</span>
+						</div>
+					</td>
+				</tr>
+			</tbody>
+		</table>
+	</div>
+	<button class="floating-plus-btn" (click)="onCreateClick()">
+		<span class="plus-icon">+</span>
+	</button>
+</div>

@@ -1,0 +1,123 @@
+<div class="flex flex-col gap-6">
+    <h2>{{ isNewCard ? 'Create New Card' : 'Edit Card' }}</h2>
+    
+    <div class="flex gap-1 flex-col">
+        <span>Title</span>
+        <div class="detail-item">
+            <input type="text" [formControl]="titleControl" class="w-full" placeholder="Enter title" />
+        </div>
+    </div>
+
+    <div class="flex gap-1 flex-col">
+        <span>Status</span>
+        <div class="card-column-dropdown">
+            <nz-select [nzCustomTemplate]="defaultTemplate" [nzDropdownMatchSelectWidth]="false"
+            [nzDropdownRender]="renderTemplate"
+            nzBorderless
+            [nzSuffixIcon]="customDropdownIcon"
+            [formControl]="columnControl"
+            class="w-auto rounded"
+            [style.background-color]="getColumnDropdownBackgroundColor()"
+            [style.color]="getColumnDropdownColor()">
+                <nz-option nzCustomContent [nzLabel]="c.name" [nzValue]="c.id"
+                *ngFor="let c of columns">
+                    <div class="w-48">
+                        <span class="uppercase bg-blue-500 rounded px-1 py-0 text-xxs font-medium leading-none"
+                        [ngStyle]="{'backgroundColor': c.bgBadge, 'color': c.textColor}">
+                        {{c.name}}
+                        </span>
+                    </div>
+                </nz-option>
+            </nz-select>
+
+            <ng-template #renderTemplate></ng-template>
+            <ng-template #defaultTemplate let-selected>
+                <div class="bg-transparent capitalize font-medium">{{selected.nzLabel.toLowerCase()}}</div>
+            </ng-template>
+            <ng-template #customDropdownIcon>
+                <app-svg-icon [style.color]="getColumnDropdownColor()" name="arrowDown" [width]="24"
+                            [height]="24"></app-svg-icon>
+            </ng-template>
+        </div>
+    </div>
+    
+    <div class="flex gap-1 flex-col">
+        <span>Assignee</span>
+        <div class="detail-item">
+            <nz-select [nzCustomTemplate]="assigneeDefaultTemplate" [nzDropdownMatchSelectWidth]="false"
+                        nzBorderless
+                        nzShowSearch
+                        [nzSuffixIcon]="assigneeCustomDropdownIcon"
+                        [nzShowArrow]="false"
+                        [formControl]="assigneeControl"
+                        class="w-full">
+                <nz-option nzCustomContent [nzLabel]="u.avatar" [nzValue]="u"
+                            *ngFor="let u of users">
+                    <div class="flex gap-2 py-1 item-centers">
+                        <app-avatar [user]="u" [size]="24"></app-avatar>
+                        <div class="capitalize text-textDark">{{u.name}}</div>
+                    </div>
+                </nz-option>
+            </nz-select>
+            
+            <ng-template #assigneeDefaultTemplate let-selected>
+                <div class="flex items-center gap-2 h-full">
+                    <app-avatar [user]="selected.nzValue" [size]="24"></app-avatar>
+                    <div class="capitalize text-textDark">{{selected.nzValue.name}}</div>
+                </div>
+            </ng-template>
+            <ng-template #assigneeCustomDropdownIcon>
+                <app-svg-icon class="text-textDark" name="arrowDown" [width]="24" [height]="24"></app-svg-icon>
+            </ng-template>
+        </div>
+    </div>
+
+    <div class="flex gap-1 flex-col">
+        <span>Priority</span>
+        <div class="detail-item">
+            <nz-select [nzCustomTemplate]="priorityDefaultTemplate" [nzDropdownMatchSelectWidth]="false"
+                nzBorderless
+                [nzSuffixIcon]="priorityCustomDropdownIcon"
+                [formControl]="priorityControl"
+                [nzOptionHeightPx]="34"
+                [nzShowArrow]="false"
+                class="w-full priority-control">
+                <nz-option nzCustomContent [nzLabel]="p.icon" [nzValue]="p.name"
+                [nzHide]="p.name === priorityControl.value"
+                *ngFor="let p of CardPriorities">
+                    <div class="flex gap-2 py-1">
+                        <app-svg-icon [name]="p.icon" [height]="16" [width]="16"></app-svg-icon>
+                        <div class="leading-none capitalize text-textDark">{{p.name}}</div>
+                    </div>
+                </nz-option>
+            </nz-select>
+
+            <ng-template #priorityDefaultTemplate let-selected>
+                <div class="flex items-center gap-2">
+                <app-svg-icon [name]="selected.nzLabel" [height]="16" [width]="16"></app-svg-icon>
+                <div class="text-textDark">{{selected.nzValue}}</div>
+                </div>
+            </ng-template>
+            <ng-template #priorityCustomDropdownIcon>
+                <app-svg-icon class="text-textDark" name="arrowDown" [width]="24" [height]="24"></app-svg-icon>
+            </ng-template>
+        </div>
+    </div>
+
+    <div class="flex gap-1 flex-col">
+        <span>Due Date</span>
+        <div class="detail-item date-picker">
+            <nz-date-picker #picker
+                    [nzAllowClear]="false"
+                    class="due-date-picker"
+                    nzFormat="MM-dd-YYYY"
+                    [formControl]="dueDateControl">
+            </nz-date-picker>
+        </div>
+    </div>
+
+    <div class="flex gap-1 flex-row">
+        <button nz-button nzType="primary" (click)="onUpdateCard()">{{ isNewCard ? 'Create' : 'Update' }}</button>
+        <button nz-button nzType="default" (click)="onCancel()">Cancel</button>
+    </div>
+</div>

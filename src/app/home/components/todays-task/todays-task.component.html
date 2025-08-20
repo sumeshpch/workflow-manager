@@ -1,0 +1,125 @@
+<div class="todays-tasks-container">
+  <div class="header">
+    <h2><nz-icon nzType="schedule" nzTheme="outline"></nz-icon> Today's Tasks</h2>
+    <p class="subtitle">Tasks due today across all your projects</p>
+  </div>
+
+  <div class="filters-container">
+    <div class="filter-group">
+      <label>Priority:</label>
+      <nz-select 
+        [ngModel]="selectedPriority"
+        (ngModelChange)="selectedPriority = $event; onFilterChange()"
+        nzPlaceHolder="All Priorities" 
+        nzAllowClear
+        class="filter-select">
+        <nz-option nzValue="high" nzLabel="High"></nz-option>
+        <nz-option nzValue="medium" nzLabel="Medium"></nz-option>
+        <nz-option nzValue="low" nzLabel="Low"></nz-option>
+      </nz-select>
+    </div>
+    
+    <div class="filter-group">
+      <label class="checkbox-wrapper">
+        <input 
+          type="checkbox" 
+          [checked]="showUnassignedOnly"
+          (change)="onUnassignedChange($event)">
+        <span>Show Unassigned Only</span>
+      </label>
+    </div>
+  </div>
+
+  <nz-table 
+    #tasksTable 
+    [nzData]="(filteredCards$ | async) || []" 
+    nzSize="middle"
+    [nzLoading]="loading"
+    [nzPageSize]="50"
+    [nzScroll]="{ y: '200px' }"
+    nzShowSizeChanger
+    nzShowQuickJumper>
+    
+    <thead>
+      <tr>
+        <th nzWidth="60px">
+          <nz-icon nzType="flag" nzTheme="outline"></nz-icon>
+        </th>
+        <th nzSortKey="title" nzWidth="180px">Task</th>
+        <th nzSortKey="teamName" nzWidth="120px">Team</th>
+        <th nzWidth="60px">Assignee</th>
+        <th nzSortKey="dueDate" nzWidth="100px">Due Date</th>
+        <th nzWidth="100px">Status</th>
+        <th nzWidth="40px"></th>
+      </tr>
+    </thead>
+    
+    <tbody>
+      <tr *ngFor="let card of tasksTable.data">
+        <td>
+          <nz-tag 
+            [nzColor]="getPriorityColor(card.priority)"
+            class="priority-tag">
+            {{ (card.priority || '').toUpperCase() }}
+          </nz-tag>
+        </td>
+        
+        <td>
+          <div class="task-info">
+            <div class="task-title">{{ card.title | slice:0:60 }}{{ (card.title && card.title.length > 60) ? '...' : '' }}</div>
+            <!-- <div class="task-description" *ngIf="card.description">
+              {{ card.description | slice:0:80 }}{{ (card.description && card.description.length > 80) ? '...' : '' }}
+            </div> -->
+          </div>
+        </td>
+        
+        <td>
+          <nz-tag [nzColor]="getTeamColor(card.teamName || '')">
+            {{ card.teamName || 'Unknown' }}
+          </nz-tag>
+        </td>
+        
+        <td>
+          <div class="assignee-info" *ngIf="card.assigneeId && card.assigneeId !== '0'; else unassigned">
+            <img [src]="(getUserById(card.assigneeId) | async)?.avatar" alt="Reporter" class="avatar">
+            <!-- <span>{{ (getUserById(card.assigneeId) | async)?.name }}</span> -->
+          </div>
+          <ng-template #unassigned>
+            <nz-tag nzColor="default">Unassigned</nz-tag>
+          </ng-template>
+        </td>
+        
+        <td>
+          <div class="due-date" [class.overdue]="isOverdue(card.dueDate)">
+            <nz-icon nzType="clock-circle" nzTheme="outline"></nz-icon>
+            {{ card.dueDate | date:'MMM dd' }}
+          </div>
+        </td>
+        
+        <td>
+          <nz-tag [nzColor]="getStatusColor(card.columnId)">
+            {{ getStatusName(card.columnId) }}
+          </nz-tag>
+        </td>
+        
+        <td>
+          <button 
+            nz-button 
+            nzType="text" 
+            nzSize="small"
+            (click)="openEditTaskModal(card)"
+            nz-tooltip="View Task">
+            <nz-icon nzType="eye" nzTheme="outline"></nz-icon>
+          </button>
+        </td>
+      </tr>
+    </tbody>
+  </nz-table>
+  
+  <div class="empty-state" *ngIf="(filteredCards$ | async)?.length === 0 && !loading">
+    <nz-empty 
+      nzNotFoundImage="simple">
+      <span nz-empty-default-content>No tasks match your current filters</span>
+    </nz-empty>
+  </div>
+</div>

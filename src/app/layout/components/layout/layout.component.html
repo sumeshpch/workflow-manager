@@ -1,0 +1,13 @@
+<div class="app-container">
+    <app-topbar></app-topbar>
+
+    <div class="app-content">
+        <app-sidebar (sidebarCollapsed)="onSidebarCollapsed($event)"></app-sidebar>
+
+        <div class="main-content" [class.sidebar-collapsed]="sidebarCollapsed">
+            <router-outlet></router-outlet>
+        </div>
+    </div>
+
+</div>
+<app-svg-definitions></app-svg-definitions>

@@ -1,0 +1,11 @@
+@use 'tailwindcss/base';
+@use 'tailwindcss/components';
+@use 'tailwindcss/utilities';
+
+@use 'styles/global';
+@use 'styles/indicator';
+@use 'styles/quill';
+@use 'styles/scrollbar';
+
+html, body { height: 100%; }
+body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }

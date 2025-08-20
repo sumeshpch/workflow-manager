@@ -1,0 +1,55 @@
+<div class="sidebar" [ngClass]="{'collapsed' : isCollapsed}">
+    <app-sidebar-resizer class="resizer"
+                         [collapsed]="isCollapsed"
+                         (onToggleSidebar)="onToggleSidebar()">
+    </app-sidebar-resizer>
+
+    <div class="sidebar-content">
+        <div class="sidebar-header">
+            <div class="project-avatar"></div>
+            <div class="project-name">
+                <div class="font-semibold">ENQUFY</div>
+            </div>
+        </div>
+
+        <div class="sidebar-nav">
+            <a *ngFor="let item of navItems" 
+               class="nav-item"
+               [routerLink]="['/', item.path]" 
+               routerLinkActive="active"
+               [routerLinkActiveOptions]="{exact: true}">
+                <app-svg-icon [name]="item.icon" [width]="24" [height]="24"></app-svg-icon>
+                <div>{{item.name}}</div>
+            </a>
+
+            <!-- Topbar Menu Items -->
+            <div class="topbar-menu-items">
+                <a *ngFor="let item of topbarMenuItems"
+                   class="nav-item"
+                   [class.active]="item.selected"
+                   (click)="gotoLink(item.path, item.params)">
+                    <app-svg-icon [name]="getIconForMenuItem(item.name)" [width]="24" [height]="24"></app-svg-icon>
+                    <div>{{item.name}}</div>
+                </a>
+            </div>
+
+            <div class="ongoing-projects">
+                <div class="ongoing-projects-heading">
+                    Ongoing Projects&nbsp;&nbsp;&nbsp;
+                    <app-svg-icon name="play" [width]="20" [height]="20"></app-svg-icon>
+                </div>
+                <div class="ongoing-projects-list">
+                    <div class="project-list-item" *ngFor="let project of projects">
+                        <div class="project-list-item-name" (click)="gotoLink('projects/details', {projectId: project.id, workflowId: project.workflow_id})">{{project.title.slice(0, 25) + (project.title.length > 25 ? '...' : '')}}</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="sidebar-footer">
+            <div>You're in a team-managed project</div>
+            <!-- <a class="font-medium p-3">Learn more</a> -->
+        </div>
+    </div>
+</div>
+

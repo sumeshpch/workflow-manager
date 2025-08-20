@@ -1,0 +1,25 @@
+<div class="flex gap-4 flex-col">
+    <div class="serial">TASK - <b>{{ card.stepNumber }}</b></div>
+    <div class="content">
+        <div class="avatar-container">
+            <app-avatar [user]="assignee$ | async"></app-avatar>
+        </div>
+        <div class="details flex gap-2 flex-col" (click)="updateCard()">
+            <h3 class="title">{{ (card.title | slice:0:45) + (card.title.length > 45 ? '...' : '') }}</h3>
+            <div class="flex gap-6 flex-row">
+                <app-card-status [status]="status$ | async"></app-card-status>
+                <div>
+                    <sup>Priority: {{ card.priority | uppercase }}</sup>&nbsp;
+                    <app-svg-icon [name]="priority" [height]="16" [width]="16"></app-svg-icon>
+                </div>
+            </div>
+            <div class="flex gap-6 flex-row">
+                <p class="due-date"><sup>Due</sup>&nbsp;{{ card.dueDate | date:'MMM d, yyyy' }}</p>
+                <p class="flex gap-1 flex-row">
+                    <app-svg-icon [name]="'comment'" [height]="16" [width]="16"></app-svg-icon>
+                    <span class="text-comment">{{ card.chatFieldsArray?.length || 0 }}</span>
+                </p>
+            </div>
+        </div>
+    </div>
+</div>

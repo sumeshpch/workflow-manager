@@ -1,0 +1,218 @@
+.todays-tasks-container {
+  padding: 24px;
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  max-height: calc(100vh - 120px);
+  overflow: hidden;
+
+  .header {
+    margin-bottom: 24px;
+    
+    h2 {
+      margin: 0 0 8px 0;
+      color: #1f2937;
+      font-size: 24px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      
+      nz-icon {
+        color: #3b82f6;
+      }
+    }
+    
+    .subtitle {
+      margin: 0;
+      color: #6b7280;
+      font-size: 14px;
+    }
+  }
+
+  .filters-container {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 24px;
+    padding: 16px;
+    background: #f9fafb;
+    border-radius: 6px;
+    align-items: center;
+
+    .filter-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+
+      label {
+        font-weight: 500;
+        color: #374151;
+        margin: 0;
+      }
+
+      .filter-select {
+        min-width: 140px;
+      }
+
+      .checkbox-wrapper {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        cursor: pointer;
+        font-weight: 500;
+        color: #374151;
+
+        input[type="checkbox"] {
+          width: 16px;
+          height: 16px;
+          cursor: pointer;
+        }
+
+        span {
+          user-select: none;
+        }
+      }
+    }
+  }
+
+  // Table styles
+  ::ng-deep {
+    .ant-table-wrapper {
+      .ant-table-body {
+        max-height: 500px;
+        overflow-y: auto;
+      }
+    }
+
+    .ant-table {
+      .ant-table-thead > tr > th {
+        background-color: #f8fafc;
+        border-bottom: 2px solid #e5e7eb;
+        font-weight: 600;
+        color: #374151;
+        position: sticky;
+        top: 0;
+        z-index: 10;
+      }
+
+      .ant-table-tbody > tr > td {
+        padding: 12px 16px;
+        border-bottom: 1px solid #f3f4f6;
+      }
+
+      .ant-table-tbody > tr:hover > td {
+        background-color: #f8fafc;
+      }
+    }
+  }
+
+  .priority-tag {
+    font-weight: 600;
+    border: none;
+    font-size: 10px;
+    padding: 2px 6px;
+    border-radius: 4px;
+  }
+
+  .task-info {
+    .task-title {
+      font-weight: 500;
+      color: #1f2937;
+      margin-bottom: 4px;
+    }
+
+    .task-description {
+      font-size: 12px;
+      color: #6b7280;
+      line-height: 1.4;
+    }
+  }
+
+  .priority-icon {
+    margin-right: 6px;
+    
+    &.high {
+      color: #ef4444;
+    }
+    
+    &.medium {
+      color: #f59e0b;
+    }
+    
+    &.low {
+      color: #10b981;
+    }
+  }
+
+  .assignee-info {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    .assignee-name {
+      font-size: 12px;
+      color: #374151;
+    }
+  }
+
+  .due-date {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    color: #6b7280;
+
+    &.overdue {
+      color: #ef4444;
+      font-weight: 500;
+    }
+
+    nz-icon {
+      font-size: 12px;
+    }
+  }
+
+  .empty-state {
+    text-align: center;
+    padding: 48px 24px;
+
+    ::ng-deep .ant-empty-description {
+      color: #6b7280;
+    }
+  }
+
+  // Responsive design
+  @media (max-width: 768px) {
+    padding: 16px;
+
+    .filters-container {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 12px;
+
+      .filter-group {
+        width: 100%;
+        
+        .filter-select {
+          flex: 1;
+        }
+      }
+    }
+
+    .header h2 {
+      font-size: 20px;
+    }
+  }
+
+  // Custom loading overlay
+  ::ng-deep .ant-spin-nested-loading {
+    .ant-spin-container {
+      opacity: 1;
+      transition: opacity 0.3s;
+    }
+
+    .ant-spin-spinning .ant-spin-container {
+      opacity: 0.7;
+    }
+  }
+}

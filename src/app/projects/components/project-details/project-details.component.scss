@@ -1,0 +1,543 @@
+// Variables
+$primary-color: #007bff;
+$avatar-size: 50px;
+$progress-color: #4caf50;
+$bg-color: #f4f4f9;
+$border-radius: 8px;
+$avatar-border-radius: 50%;
+$tab-bg-color: #f9f9f9;
+$active-tab-bg-color: #15389e;
+$tab-text-color: #fff;
+$border-color: #ddd;
+$tab-hover-bg-color: #15389e;
+
+/* General body styles */
+body {
+  font-family: Arial, sans-serif;
+  background-color: #f4f4f9;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.sidebar {
+  position: fixed;
+  width: 25%;
+  height: 100vh;
+  background: #312450;
+  font-size: 0.65em;
+}
+
+.nav {
+  position: relative;
+  margin: 0 15%;
+  text-align: right;
+  top: 50%;
+  transform: translateY(-50%);
+  font-weight: bold;
+}
+
+.project-details-container {
+  padding: 1.5rem;
+  height: 100%;
+
+  .container {
+    margin-bottom: 2rem;
+  }
+
+  .project-details-layout {
+    display: flex;
+    gap: 2rem;
+    height: 60vh;
+  }
+
+  .vertical-menu {
+    width: 240px;
+    background-color: #ffffff;
+    border-radius: 8px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    height: fit-content;
+
+    .menu-header {
+      padding: 1rem;
+      border-bottom: 1px solid #e5e7eb;
+
+      h3 {
+        margin: 0;
+        font-size: 1rem;
+        font-weight: 600;
+        color: #111827;
+      }
+    }
+
+    .menu-items {
+      display: flex;
+      flex-direction: column;
+      padding: 0.5rem;
+
+      .menu-item {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        padding: 0.75rem 1rem;
+        color: #4b5563;
+        text-decoration: none;
+        border-radius: 6px;
+        cursor: pointer;
+        transition: all 0.2s ease;
+
+        &:hover {
+          background-color: #f3f4f6;
+          color: #111827;
+        }
+
+        &.active {
+          background-color: #e5e7eb;
+          color: #111827;
+          font-weight: 500;
+        }
+
+        span {
+          font-size: 0.875rem;
+        }
+      }
+
+      button {
+        margin-top: 1rem;
+        padding: 0.75rem 1rem;
+        background-color: #15389e;
+        color: white;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+        font-size: 0.875rem;
+        font-weight: 500;
+        transition: all 0.2s ease;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        min-width: 190px;
+
+        &:hover {
+          background-color: #0f2b7d;
+        }
+
+        &:active {
+          transform: translateY(1px);
+        }
+      }
+    }
+  }
+
+  .project-details-content {
+    flex: 1;
+    background-color: #ffffff;
+    border-radius: 8px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    padding: 1.5rem;
+    overflow-y: auto;
+  }
+
+  // Rest of your existing styles...
+}
+
+/* Container for the title, subtitle, and button */
+.container {
+  text-align: center;
+  background-color: #fff;
+  padding: 25px;
+  padding-bottom: 0;
+  max-height: 22vh;
+  min-height: 22vh;
+  border-radius: 8px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+/* Styling for the main title */
+.title {
+  font-size: 36px;
+  color: #333;
+  margin-bottom: 20px !important;
+}
+
+/* Styling for the subtitle */
+.subtitle {
+  font-size: 20px;
+  color: #666;
+  margin-bottom: 20px;
+}
+
+/* Button styling */
+.btn {
+  padding: 10px 20px;
+  margin: 0 10px;
+  font-size: 16px;
+  color: #fff;
+  background-color: #007BFF;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.btn:hover {
+  background-color: #0056b3;
+}
+
+.project-details-content {
+  justify-content: center;
+  align-items: center;
+}
+
+.task-block {
+  background-color: white;
+  padding: 15px;
+  border-radius: $border-radius;
+  box-shadow: 4px 6px 8px 4px rgba(0, 0, 0, 0.1);
+  width: 200px;
+  margin: 10px;
+  display: inline-block;
+  cursor: pointer;
+}
+.task-block.overall-progress {
+  border-radius: 0 !important;
+  box-shadow: 0px 0px 0px 0px !important;
+  cursor: default !important;
+  display: flex;
+  align-items: center;
+  float: right;
+  margin: 0;
+  padding: 0;
+  width: 50%;
+}
+.task-block.overall-progress div {
+  margin-right: 10px;
+}
+.task-block.overall-progress h2 {
+  font-weight: 800;
+}
+.task-block.overall-progress sub {
+  color: #312450;
+}
+
+@keyframes progress {
+  0% { --percentage: 0; }
+  100% { --percentage: var(--value); }
+}
+
+@property --percentage {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0;
+}
+
+[role="progressbar"] {
+  --percentage: var(--value);
+  --primary: #369;
+  --secondary: #adf;
+  --size: 200px;
+  animation: progress 2s 0.5s forwards;
+  width: var(--size);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+}
+
+[role="progressbar"]::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: conic-gradient(var(--primary) calc(var(--percentage) * 1%), var(--secondary) 0);
+  mask: radial-gradient(white 55%, transparent 0);
+  mask-mode: alpha;
+  -webkit-mask: radial-gradient(#0000 55%, #000 0);
+  -webkit-mask-mode: alpha;
+}
+
+[role="progressbar"]::after {
+  counter-reset: percentage var(--value);
+  content: counter(percentage) '%';
+  font-family: Helvetica, Arial, sans-serif;
+  font-size: calc(var(--size) / 5);
+  color: var(--primary);
+}
+
+.sub-title {
+  font-weight: 800;
+  margin-left: 21px;
+  margin-top: 20px;
+}
+
+// Tab styles
+.tabs {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  position: relative;
+  margin-top: -1.5rem;
+
+  .tabs-header {
+    display: flex;
+    padding: 1rem;
+    border-bottom: 1px solid $border-color;
+    background-color: #ffffff;
+    position: sticky;
+    top: -1.5rem;
+    z-index: 2;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+
+    .tab {
+      padding: 0.5rem 1rem;
+      cursor: pointer;
+      border-radius: 4px;
+      transition: all 0.2s ease;
+      background-color: $tab-bg-color;
+      color: #333;
+
+      &:hover {
+        background-color: $tab-hover-bg-color;
+        color: $tab-text-color;
+      }
+
+      &.active {
+        background-color: $active-tab-bg-color;
+        color: $tab-text-color;
+      }
+    }
+  }
+
+  .tab-content {
+    flex: 1;
+    overflow-y: auto;
+    position: relative;
+    z-index: 1;
+  }
+}
+
+// List container styles
+.list-container {
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.list-item {
+  display: flex;
+  align-items: center;
+  padding: 15px;
+  background-color: #fff;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  margin-bottom: 15px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  justify-content: space-between; /* This will push the status button to the right */
+}
+
+.item-details {
+  flex-grow: 1;
+}
+
+.item-title {
+  font-size: 18px;
+  font-weight: bold;
+  margin-bottom: 5px;
+  color: #333;
+}
+
+.item-status {
+  padding: 8px 16px;
+  border-radius: 5px;
+  text-align: center;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+  min-width: 80px;
+  text-transform: uppercase;
+}
+
+.item-status.active {
+  background-color: #28a745;
+  color: #fff;
+  border: 1px solid #28a745;
+}
+
+.item-status.inactive {
+  background-color: #dc3545;
+  color: #fff;
+  border: 1px solid #dc3545;
+}
+
+.item-status:hover {
+  opacity: 0.8;
+}
+
+h2.sub-title {
+  margin-top: 30px;
+}
+
+// overview Button
+.float{
+	position:fixed;
+	width:120px;
+	height:70px;
+	bottom:60px;
+	right:40px;
+	background-color:#0C9;
+	color:#FFF;
+	border-radius:50px;
+	text-align:center;
+	box-shadow: 2px 2px 3px #999;
+}
+
+.project-title-button {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem;
+  border: none;
+  background: none;
+  cursor: pointer;
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #1a1a1a;
+
+  &:hover {
+    background-color: #f3f4f6;
+    border-radius: 0.25rem;
+  }
+
+  &.focused {
+    background-color: #f3f4f6;
+    border-radius: 0.25rem;
+  }
+
+  .title-text {
+    max-width: 800px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
+
+.project-option {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.75rem 1rem;
+  cursor: pointer;
+  transition: background-color 0.2s;
+
+  &:hover {
+    background-color: #f3f4f6;
+  }
+
+  &.selected {
+    background-color: #e5e7eb;
+  }
+
+  .project-name {
+    font-weight: 500;
+    color: #1a1a1a;
+  }
+
+  .project-status {
+    padding: 0.25rem 0.5rem;
+    border-radius: 9999px;
+    font-size: 0.75rem;
+    font-weight: 500;
+    text-transform: capitalize;
+
+    &.status-active {
+      background-color: #dcfce7;
+      color: #166534;
+    }
+
+    &.status-completed {
+      background-color: #dbeafe;
+      color: #1e40af;
+    }
+
+    &.status-pending {
+      background-color: #fef3c7;
+      color: #92400e;
+    }
+
+    &.status-blocked {
+      background-color: #fee2e2;
+      color: #991b1b;
+    }
+  }
+}
+
+.title-container {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  .title-text {
+    flex: 1;
+  }
+
+  button {
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+}
+
+.project-title-button:hover {
+  .title-container button {
+    opacity: 1;
+  }
+}
+
+.edit-title-container {
+  padding: 16px;
+  
+  input {
+    width: 100%;
+    padding: 8px 12px;
+    border: 1px solid #d9d9d9;
+    border-radius: 4px;
+    font-size: 14px;
+    transition: all 0.3s;
+
+    &:hover {
+      border-color: #40a9ff;
+    }
+
+    &:focus {
+      border-color: #40a9ff;
+      box-shadow: 0 0 0 2px rgba(24, 144, 255, 0.2);
+      outline: none;
+    }
+  }
+}
+
+.project-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+
+  h1 {
+    margin: 0;
+  }
+}
+.edit-icon {
+  font-size: 18px;
+  color: #8c8c8c;
+  transition: color 0.3s;
+
+  &:hover {
+    color: #1890ff;
+  }
+}
